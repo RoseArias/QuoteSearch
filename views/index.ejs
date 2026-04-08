@@ -1,0 +1,72 @@
+<%- include("partials/header.ejs") %>
+
+  <body class="open-sans-font">
+    <div id="body-div">
+      <h1 class="dancing-script-fancy"><em>Quote Finder</em></h1>
+
+      <div id="img-div"><img src="https://upload.wikimedia.org/wikipedia/en/7/77/Carl_Sagan_-_1980.jpg" ></div>
+
+            <p>"Our loyalties are to the species and the planet.
+         We speak for Earth. Our obligation to survive is
+          owed not just to ourselves but also to that Cosmos,
+           ancient and vast, from which we spring"</p>
+           <p> ― Carl Sagan, Cosmos </p>
+      <div class="input-div d-flex flex-column justify-content-between">
+        <div>
+        <form action="/searchByKeyword">
+          Keyword:
+          <input type="text" size="10" name="keyword" />
+          <button class="btn btn-primary">Search by Keyword</button>
+        </form>
+    </div>
+
+        <br>
+
+        <div>
+
+        <form action="/searchByAuthor">
+          <select name="authorId">
+            <% for (author of authors) { %>
+              <option value="<%=author.authorId%>">
+                <%=author.firstName%>
+                  <%=author.lastName%>
+              </option>
+              <% } %>
+          </select>
+          <button class="btn btn-outline-secondary">Search by Author</button>
+        </form>
+    </div>
+
+
+        <div>
+
+        <form action="/searchByCategory">
+          <select name="categoryId">
+            <% for (category of categories) { %>
+              <option value="<%=category.category%>">
+                <%=category.category%>
+              </option>
+              <% } %>
+          </select>
+          <button class="btn btn-outline-secondary">Search by Category</button>
+        </form>
+    </div>
+
+
+        <div>
+        <form action="/validateThenSearchByLikes">
+          <label for="lowerBound"></label>
+          <input type="text" id="lowerBound" name="lowerBound" size="10" placeholder="Lower Bound">
+          <label for="upperBound"></label>
+          <input type="text" id="upperBound" name="upperBound" size="10" placeholder="Upper Bound">
+          <button class="btn btn-outline-secondary">Search by Likes</button>
+        </form>
+    </div>
+
+    </div>
+
+    </div>
+  </body>
+
+  <script src="js/scripts.js"></script>
+  <%- include("partials/footer.ejs") %>
